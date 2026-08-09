@@ -13,58 +13,179 @@
   body{background:var(--bg);color:var(--bone);overflow:hidden;font-family:var(--serif);-webkit-font-smoothing:antialiased;touch-action:none}
   canvas{position:fixed;inset:0;display:block;width:100%;height:100%}
   .ui{position:fixed;inset:0;pointer-events:none;z-index:2}
-  .head-copy{position:absolute;top:calc(clamp(12px,4vh,42px) + env(safe-area-inset-top));left:calc(clamp(14px,5vw,58px) + env(safe-area-inset-left));max-width:min(40ch,70vw);
+
+  /* HEAD COPY */
+  .head-copy{position:absolute;top:calc(clamp(16px,4.5vh,48px) + env(safe-area-inset-top));left:calc(clamp(20px,5vw,60px) + env(safe-area-inset-left));max-width:min(38ch,64vw);
     opacity:0;transform:translateY(8px);animation:rise 1.5s .3s cubic-bezier(.2,.7,.2,1) forwards}
-  .eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:#6d7790;margin-bottom:12px}
+  .eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:#6d7790;margin-bottom:14px}
   h1{font-weight:400;line-height:.96;letter-spacing:-.01em;font-size:clamp(32px,6.4vw,74px);color:#eef1f6;text-shadow:0 0 40px rgba(70,229,255,.2)}
   h1 em{font-style:italic;color:#bfe9ff}
-  .sub{margin-top:14px;font-size:clamp(13px,1.9vw,17px);line-height:1.5;color:#9aa3b5;max-width:32ch}
+  .sub{margin-top:16px;font-size:clamp(13px,1.75vw,16px);line-height:1.65;color:#9aa3b5;max-width:30ch}
 
-  .scaleHUD{position:absolute;top:calc(clamp(12px,4vh,42px) + env(safe-area-inset-top));right:calc(clamp(14px,5vw,44px) + env(safe-area-inset-right));text-align:right;
-    font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#4d566a;line-height:2}
+  /* HUD */
+  .scaleHUD{position:absolute;top:calc(clamp(16px,4.5vh,48px) + env(safe-area-inset-top));right:calc(clamp(18px,5vw,48px) + env(safe-area-inset-right));text-align:right;
+    font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#4d566a;line-height:2.2}
   .scaleHUD b{color:#8fd7ff;font-weight:400}
 
-  .dock{position:absolute;left:50%;bottom:calc(clamp(10px,3.2vh,24px) + env(safe-area-inset-bottom));transform:translateX(-50%);
-    display:flex;gap:7px;align-items:center;flex-wrap:nowrap;justify-content:flex-start;
-    max-width:min(96vw,calc(100vw - 12px));overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;
-    scroll-snap-type:x proximity;pointer-events:auto;background:rgba(8,12,20,.62);border:1px solid rgba(120,150,190,.22);
-    border-radius:5px;padding:8px 9px;backdrop-filter:blur(6px);opacity:1;transition:opacity .4s}
-  .dock::-webkit-scrollbar{display:none}
-  .dock>*{flex:0 0 auto;scroll-snap-align:start}
-  .chip{font-family:var(--mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:#aeb7c8;border:1px solid transparent;
-    border-radius:3px;padding:10px 11px;cursor:pointer;display:flex;gap:6px;align-items:center;transition:.18s;background:rgba(255,255,255,.03);white-space:nowrap;min-height:38px}
-  .chip .dot{width:8px;height:8px;border-radius:50%;box-shadow:0 0 8px currentColor}
-  .chip:hover{background:rgba(255,255,255,.08)}
-  .chip.sel{border-color:currentColor;background:rgba(255,255,255,.1)}
-  .sep{width:1px;align-self:stretch;background:rgba(120,150,190,.22);margin:0 2px}
-  .btn{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:#dfeaf6;background:rgba(70,229,255,.09);
-    border:1px solid rgba(70,229,255,.4);border-radius:3px;padding:10px 12px;cursor:pointer;transition:.2s;white-space:nowrap;min-height:38px}
-  .btn:hover,.btn:focus-visible{background:rgba(70,229,255,.2);outline:none}
-  .btn.play{color:#a6ff3d;background:rgba(166,255,61,.1);border-color:rgba(166,255,61,.45)}
-  .btn.play:hover{background:rgba(166,255,61,.22)}
+  /* DOCK SHARED */
+  .dock{position:absolute;pointer-events:auto;display:flex;z-index:4}
+  .systems,.actions{display:flex;gap:6px}
+  .chip{font-family:var(--mono);font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:#aeb7c8;border:1px solid transparent;
+    border-radius:6px;padding:10px 13px;cursor:pointer;display:flex;gap:8px;align-items:center;justify-content:center;transition:.18s;
+    background:rgba(255,255,255,.05);white-space:nowrap;min-height:42px}
+  .chip .dot{width:8px;height:8px;border-radius:50%;box-shadow:0 0 8px currentColor;flex:0 0 auto}
+  .chip:hover{background:rgba(255,255,255,.1)}
+  .chip.sel{border-color:currentColor;background:rgba(255,255,255,.13)}
+  .btn{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#dfeaf6;background:rgba(70,229,255,.08);
+    border:1px solid rgba(70,229,255,.35);border-radius:6px;padding:10px 14px;cursor:pointer;transition:.2s;white-space:nowrap;min-height:42px}
+  .btn:hover,.btn:focus-visible{background:rgba(70,229,255,.18);outline:none}
+  .btn.play{color:#a6ff3d;background:rgba(166,255,61,.12);border-color:rgba(166,255,61,.45);font-size:12px}
+  .btn.play:hover{background:rgba(166,255,61,.24)}
 
-  .desc{position:absolute;left:50%;bottom:calc(clamp(14px,3.2vh,24px) + 62px);transform:translateX(-50%);font-family:var(--mono);
-    font-size:11px;color:#9fb0c4;text-align:center;max-width:min(64ch,90vw);opacity:0;transition:opacity .35s;line-height:1.5}
-  .desc.on{opacity:.92}.desc b{color:#eaf1fb;letter-spacing:.1em}
-  .status{position:absolute;left:50%;top:clamp(78px,13vh,128px);transform:translateX(-50%);font-family:var(--mono);font-size:11px;
-    letter-spacing:.16em;text-transform:uppercase;text-align:center;opacity:0;transition:opacity .35s}.status.on{opacity:.95}
-  .cap{position:absolute;pointer-events:none;width:min(272px,66vw);font-family:var(--mono);font-size:12px;line-height:1.55;color:#e6edf6;
-    padding:12px 14px;background:rgba(8,13,20,.74);border:1px solid rgba(120,160,200,.4);border-radius:2px;backdrop-filter:blur(3px);
-    transform:translate(-50%,14px);opacity:0;transition:opacity .35s;box-shadow:0 0 30px rgba(70,140,200,.14);z-index:3}
-  .cap.show{opacity:1}.cap .lead{letter-spacing:.16em;text-transform:uppercase;font-size:10px;display:block;margin-bottom:6px}
-  .hint{position:absolute;left:50%;bottom:calc(clamp(14px,3.2vh,24px) + 104px);transform:translateX(-50%);font-family:var(--mono);
+  /* MOBILE default: bottom dock, horizontal chip scroll, grid actions */
+  .dock{left:0;right:0;bottom:0;flex-direction:column;gap:8px;
+    padding:14px calc(12px + env(safe-area-inset-right)) calc(14px + env(safe-area-inset-bottom)) calc(12px + env(safe-area-inset-left));
+    background:linear-gradient(to top,rgba(4,5,10,.95) 0%,rgba(4,5,10,.6) 62%,transparent)}
+  .systems{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:2px}
+  .systems::-webkit-scrollbar{display:none}
+  .systems .chip{flex:0 0 auto;padding:9px 13px;flex-direction:row;gap:7px;font-size:10px;min-height:38px}
+  .actions{width:100%;display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+  .actions .btn{padding:9px 6px;font-size:10px;min-height:38px;text-align:center}
+  .actions .btn.play{grid-column:1/-1;font-size:11px;padding:11px 14px}
+  .hint{display:none}
+
+  /* DESKTOP: right-hand vertical panel */
+  @media (min-width:600px){
+    .dock{left:auto;right:calc(20px + env(safe-area-inset-right));top:50%;bottom:auto;transform:translateY(-50%);
+      flex-direction:column;width:210px;gap:12px;padding:16px;background:rgba(8,12,20,.7);
+      border:1px solid rgba(120,150,190,.2);border-radius:8px;backdrop-filter:blur(8px);
+      box-shadow:0 8px 32px rgba(0,0,0,.4)}
+    .systems,.actions{flex-direction:column;width:100%;gap:6px}
+    .systems .chip{flex:0 0 auto;justify-content:flex-start;flex-direction:row;font-size:11px;padding:11px 14px;min-height:42px}
+    .actions{border-top:1px solid rgba(120,150,190,.16);padding-top:12px;display:flex;flex-direction:column;gap:6px}
+    .actions .btn{width:100%;text-align:left;padding:10px 14px;font-size:11px;min-height:42px}
+    .actions .btn.play{font-size:12px;padding:12px 14px}
+    .scaleHUD{right:calc(246px + env(safe-area-inset-right))}
+    .desc{
+      left:calc(20px + env(safe-area-inset-left));
+      bottom:auto;
+      top:calc(clamp(16px,4.5vh,48px) + 190px);
+      transform:none;
+      text-align:left;
+      max-width:min(34ch,38vw)
+    }
+    .status{max-width:calc(100vw - 270px);white-space:normal;text-align:center}
+    .hint{display:block}
+  }
+
+  .desc{display:none!important}
+
+  .status{
+    position:absolute;left:50%;top:clamp(82px,14vh,136px);
+    transform:translateX(-50%);
+    font-family:var(--mono);font-size:11px;
+    letter-spacing:.14em;text-transform:uppercase;text-align:center;
+    padding:7px 16px;
+    background:rgba(6,10,18,.78);
+    border-radius:4px;
+    backdrop-filter:blur(6px);
+    border:1px solid rgba(120,160,200,.18);
+    max-width:calc(100vw - 260px);
+    white-space:normal;
+    opacity:0;transition:opacity .35s;
+  }.status.on{opacity:1}
+  /* HOVER INFO CARD — floats on canvas, always readable */
+  .cap{position:fixed;pointer-events:none;
+    font-family:var(--mono);font-size:12px;line-height:1.6;color:#e8f0fa;
+    width:min(300px,min(78vw,calc(100vw - 250px)));
+    padding:13px 15px;
+    background:rgba(6,10,18,.88);
+    border:1px solid rgba(120,160,200,.35);
+    border-radius:6px;
+    backdrop-filter:blur(8px);
+    box-shadow:0 4px 28px rgba(0,0,0,.55);
+    opacity:0;transition:opacity .3s;
+    z-index:8;
+    /* default: bottom-left, above mobile dock */
+    left:calc(14px + env(safe-area-inset-left));
+    bottom:calc(160px + env(safe-area-inset-bottom));
+    transform:none;
+  }
+  .cap.show{opacity:1}
+  .cap .lead{letter-spacing:.14em;text-transform:uppercase;font-size:10px;display:block;margin-bottom:7px;opacity:.7}
+  /* desktop: card anchors to bottom-left, well clear of the dock */
+  @media(min-width:600px){
+    .cap{
+      left:calc(22px + env(safe-area-inset-left));
+      bottom:calc(32px + env(safe-area-inset-bottom));
+      width:min(300px,38vw);
+    }
+  }
+  .hint{position:absolute;left:50%;bottom:calc(clamp(16px,3.5vh,28px) + 112px);transform:translateX(-50%);font-family:var(--mono);
     font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:#4d566a;opacity:.8;text-align:center}
   @keyframes rise{to{opacity:1;transform:none}}
   @media (prefers-reduced-motion:reduce){.head-copy{animation:none;opacity:1;transform:none}}
   .tourTitle{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);font-family:var(--serif);
-    font-size:clamp(24px,5.2vw,56px);color:#eaf2ff;text-align:center;max-width:90vw;opacity:0;transition:opacity .5s;
+    font-size:clamp(26px,5.2vw,58px);color:#eaf2ff;text-align:center;max-width:90vw;opacity:0;transition:opacity .5s;
     text-shadow:0 0 46px rgba(70,150,255,.55);pointer-events:none;font-style:italic}
   .tourTitle.show{opacity:1}
   .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
   @media (max-height:540px){h1{font-size:clamp(24px,6.5vh,42px)}.sub{display:none}.hint{display:none}}
-  @media (max-width:560px){.head-copy{max-width:60vw}.scaleHUD{font-size:9px}.desc{font-size:10px;max-width:92vw}
-    .status{font-size:10px;top:clamp(66px,12vh,110px)}.hint{display:none}}
-  @media (max-width:380px){.chip,.btn{font-size:9px;padding:9px 8px}}
+  @media (max-width:560px){.head-copy{max-width:58vw}.scaleHUD{font-size:10px}.desc{font-size:11px;max-width:92vw}
+    .status{font-size:10px;top:clamp(68px,12vh,112px)}.hint{display:none}}
+  @media (max-width:380px){.chip{font-size:9px;padding:8px 10px}.btn{font-size:9px;padding:8px 10px}}
+
+  /* ── UX LAYER 2 ─────────────────────────────────────────────── */
+
+  /* 1. Face invitation pulse (canvas-drawn, no extra element) */
+
+  /* 2. Cursor aura */
+  #cursorAura{position:fixed;pointer-events:none;z-index:5;width:52px;height:52px;
+    border-radius:50%;transform:translate(-50%,-50%);
+    border:1.5px solid transparent;opacity:0;transition:opacity .25s,border-color .25s;will-change:transform}
+  #cursorAura.active{opacity:1}
+  #cursorAura::after{content:'';position:absolute;inset:-12px;border-radius:50%;
+    background:radial-gradient(circle,var(--aura,rgba(70,229,255,.15)) 0%,transparent 70%)}
+
+  /* 3. Cell-to-card SVG connector */
+  #connector{position:fixed;inset:0;pointer-events:none;z-index:7;width:100%;height:100%;overflow:visible}
+  #connectorLine{stroke-dasharray:5 4;stroke-linecap:round;fill:none;stroke-width:1.5;
+    opacity:0;transition:opacity .2s;animation:dashMove 1s linear infinite}
+  #connectorLine.show{opacity:.65}
+  @keyframes dashMove{to{stroke-dashoffset:-18}}
+
+  /* 4. Face bloom — canvas-drawn, no extra element */
+
+  /* 5. Anomaly urgency on Immunity chip */
+  @keyframes chipUrgent{0%,100%{box-shadow:none}50%{box-shadow:0 0 0 5px rgba(166,255,61,.35),0 0 14px rgba(166,255,61,.25)}}
+  .chip[data-sys="immune"].urgent{animation:chipUrgent 1.1s ease-in-out infinite}
+
+  /* 6. Play button progress bar */
+  .btn.play{position:relative;overflow:hidden}
+  #playProgress{position:absolute;bottom:0;left:0;height:3px;width:0%;
+    background:linear-gradient(90deg,rgba(166,255,61,.5),rgba(166,255,61,.9));
+    border-radius:0 2px 0 0;transition:width .6s linear;pointer-events:none}
+
+  /* 7. Sound visualiser bars */
+  .soundBars{display:inline-flex;align-items:flex-end;gap:2px;height:14px;margin-left:7px;vertical-align:middle}
+  .soundBars span{width:3px;background:currentColor;border-radius:1px 1px 0 0;height:3px;opacity:.4;transition:opacity .3s}
+  @keyframes vb1{0%,100%{height:3px}50%{height:11px}}
+  @keyframes vb2{0%,100%{height:9px}50%{height:4px}}
+  @keyframes vb3{0%,100%{height:5px}50%{height:13px}}
+  @keyframes vb4{0%,100%{height:11px}50%{height:3px}}
+  .soundBars.on span{opacity:.9}
+  .soundBars.on span:nth-child(1){animation:vb1 .65s ease-in-out infinite}
+  .soundBars.on span:nth-child(2){animation:vb2 .65s .17s ease-in-out infinite}
+  .soundBars.on span:nth-child(3){animation:vb3 .65s .08s ease-in-out infinite}
+  .soundBars.on span:nth-child(4){animation:vb4 .65s .28s ease-in-out infinite}
+
+  /* 8. First-plant floating label */
+  #plantLabel{position:fixed;pointer-events:none;z-index:9;
+    font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;
+    color:#fff;background:rgba(4,6,14,.72);padding:3px 9px;border-radius:4px;
+    opacity:0;transition:opacity .35s;transform:translate(-50%,calc(-100% - 14px));
+    white-space:nowrap;backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.1)}
+  #plantLabel.show{opacity:1}
 </style>
 </head>
 <body>
@@ -82,21 +203,27 @@
     <div class="desc" id="desc"></div>
     <div class="hint" id="hint">scroll / drag to dive inward</div>
     <div class="dock" id="dock">
-      <div class="chip sel" data-sys="neuron" style="color:#46e5ff"><span class="dot" style="background:#46e5ff"></span>Neurons</div>
-      <div class="chip" data-sys="blood" style="color:#ff5566"><span class="dot" style="background:#ff5566"></span>Blood</div>
-      <div class="chip" data-sys="immune" style="color:#ffcf5a"><span class="dot" style="background:#ffcf5a"></span>Immunity</div>
-      <div class="chip" data-sys="dna" style="color:#b98bff"><span class="dot" style="background:#b98bff"></span>DNA</div>
-      <div class="chip" data-sys="anomaly" style="color:#a6ff3d"><span class="dot" style="background:#a6ff3d"></span>Anomaly</div>
-      <div class="sep"></div>
-      <button class="btn play" id="play">▸ Play</button>
-      <button class="btn" id="dive">Dive</button>
-      <button class="btn" id="sound">Sound</button>
-      <button class="btn" id="flip">Flip</button>
-      <button class="btn" id="photo">Photo</button>
-      <button class="btn" id="clr">Clear</button>
+      <div class="systems">
+        <div class="chip sel" data-sys="neuron" style="color:#46e5ff"><span class="dot" style="background:#46e5ff"></span>Neurons</div>
+        <div class="chip" data-sys="blood" style="color:#ff5566"><span class="dot" style="background:#ff5566"></span>Blood</div>
+        <div class="chip" data-sys="immune" style="color:#ffcf5a"><span class="dot" style="background:#ffcf5a"></span>Immunity</div>
+        <div class="chip" data-sys="dna" style="color:#b98bff"><span class="dot" style="background:#b98bff"></span>DNA</div>
+        <div class="chip" data-sys="anomaly" style="color:#a6ff3d"><span class="dot" style="background:#a6ff3d"></span>Anomaly</div>
+      </div>
+      <div class="actions">
+        <button class="btn play" id="play">▸ Play<div id="playProgress"></div></button>
+        <button class="btn" id="sound">Sound<span class="soundBars" id="soundBars"><span></span><span></span><span></span><span></span></span></button>
+        <button class="btn" id="flip">Flip</button>
+        <button class="btn" id="photo">Photo</button>
+        <button class="btn" id="clr">Clear</button>
+      </div>
     </div>
-    <div class="cap" id="cap"><span class="lead" id="capLead"></span><span id="capBody"></span></div>
   </div>
+  <div class="cap" id="cap"><span class="lead" id="capLead"></span><span id="capBody"></span></div>
+  <!-- UX layer 2 overlays -->
+  <div id="cursorAura"></div>
+  <svg id="connector" aria-hidden="true"><line id="connectorLine"/></svg>
+  <div id="plantLabel"></div>
   <p class="sr-only">Interactive artwork: a living human silhouette whose face contains the hidden body. Touch to seed neurons, blood, immune cells and DNA; dive inward through the scales of biology to a DNA helix carrying a single mutation; start an anomaly and watch it spread, then plant immune cells to contain it — a metaphor for disease and the body's defence.</p>
 
 <script>
@@ -107,6 +234,14 @@
   const capEl=document.getElementById('cap'),capLead=document.getElementById('capLead'),capBody=document.getElementById('capBody');
   const descEl=document.getElementById('desc'),statusEl=document.getElementById('status'),hudScale=document.getElementById('hudScale'),hintEl=document.getElementById('hint');
   const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  // UX2 element refs
+  const auraEl=document.getElementById('cursorAura');
+  const connLine=document.getElementById('connectorLine');
+  const playProgress=document.getElementById('playProgress');
+  const soundBarsEl=document.getElementById('soundBars');
+  const plantLabelEl=document.getElementById('plantLabel');
+  const dock2=document.getElementById('dock');
+  const immuneChip=dock2.querySelector('.chip[data-sys="immune"]');
 
   const SYS={
     neuron:{color:'#46e5ff',label:'Nervous system',body:'Neurons fire in chains to carry every thought, memory and movement. When these links break down it drives Alzheimer\u2019s and Parkinson\u2019s.'},
@@ -116,6 +251,12 @@
     anomaly:{color:'#a6ff3d',label:'The anomaly',body:'One cell dividing out of turn. Left alone it spreads to its neighbours \u2014 how cancer begins, silent, before any symptom.'}
   };
   let brush='neuron';
+  // UX2 state
+  let bloomSys=null,bloomT=0; // feature 4 — face bloom on chip select
+  let inviteT=0,inviteDone=false; // feature 1 — face invite pulse on load
+  let hoverCell=null; // feature 3 — connector
+  const plantedSystems=new Set(); // feature 8 — first-plant label
+  let plantLabelTimer=null;
   let W,H,dpr=1,img=null,layout=null;
   let base=null,mask=null,maskData=null,fx=null,fxc=null,comp=null,compc=null,headMask=null;
   let cells=[],nodes=[],sparks=[],waves=[];
@@ -267,17 +408,52 @@
   addEventListener('dragover',e=>e.preventDefault());
   addEventListener('drop',e=>{e.preventDefault();loadFile(e.dataTransfer.files[0]);});
   dock.querySelectorAll('.chip').forEach(ch=>ch.onclick=()=>selectSystem(ch.dataset.sys));
-  let descTimer;function showDesc(){const s=SYS[brush];descEl.innerHTML='<b>'+s.label+'</b> &nbsp;·&nbsp; '+s.body;
-    descEl.classList.add('on');clearTimeout(descTimer);descTimer=setTimeout(()=>descEl.classList.remove('on'),5200);}
-  function placeCap(x,y){const half=Math.min(276,innerWidth*0.66)/2+8;
-    capEl.style.left=Math.max(half,Math.min(innerWidth-half,x))+'px';
-    capEl.style.top=Math.max(12,Math.min(innerHeight-160,y))+'px';}
-  function setStatus(t,c){if(!t){statusEl.classList.remove('on');return;}statusEl.textContent=t;statusEl.style.color=c||'#9fb0c4';statusEl.classList.add('on');}
+  let descTimer,manualShow=false;
+  function showDesc(){
+    const s=SYS[brush];
+    // Show in the desc bar AND prime the cap so it's ready on first hover
+    descEl.innerHTML='<b>'+s.label+'</b>&nbsp;&mdash;&nbsp;'+s.body;
+    descEl.classList.add('on');
+    clearTimeout(descTimer);
+    descTimer=setTimeout(()=>descEl.classList.remove('on'),5500);
+    // Also seed capInfo so hover shows right system immediately
+    capLead.style.color=s.color;
+    capLead.textContent=s.label;
+    capBody.textContent=s.body;
+    capEl.style.borderTopColor=hexA(s.color,.4);
+    capEl.classList.add('show');
+    manualShow=true;
+    descTimer=setTimeout(()=>{manualShow=false;capEl.classList.remove('show');},5500);
+  }
+  function placeCap(x,y){
+    // Always anchor to bottom-left of viewport — never over the face center
+    // (position driven by CSS; this is kept as no-op so cap stays in CSS safe zone)
+  }
+  function setStatus(t,c){
+    if(!t){statusEl.classList.remove('on');return;}
+    statusEl.textContent=t;
+    statusEl.style.color=c||'#9fb0c4';
+    statusEl.classList.add('on');
+  }
   let ttTimer;function flashTitle(txt){const tt=document.getElementById('tourTitle');if(!txt){tt.classList.remove('show');return;}
-    tt.textContent=txt;tt.classList.add('show');clearTimeout(ttTimer);ttTimer=setTimeout(()=>tt.classList.remove('show'),1900);}
+    tt.textContent=txt;tt.classList.add('show');clearTimeout(ttTimer);ttTimer=setTimeout(()=>tt.classList.remove('show'),3000);}
   function autoReveal(sys){const have=nodes.filter(n=>n.sys===sys).length,want=sys==='neuron'?5:4;
     for(let i=have;i<want;i++){const[x,y]=randFacePoint();nodes.push({sys,lx:x,ly:y,ph:Math.random()*6.28,infected:false,cured:0,dead:0});waves.push({lx:x,ly:y,r:0,col:SYS[sys].color});}blip(sys);}
-  function selectSystem(sys){brush=sys;highlightSys=sys;dock.querySelectorAll('.chip').forEach(c=>c.classList.toggle('sel',c.dataset.sys===sys));showDesc();autoReveal(sys);}
+  function selectSystem(sys){brush=sys;highlightSys=sys;dock.querySelectorAll('.chip').forEach(c=>c.classList.toggle('sel',c.dataset.sys===sys));showDesc();autoReveal(sys);
+    // feature 4: face bloom
+    bloomSys=sys;bloomT=performance.now();
+    // feature 2: aura color
+    updateAuraColor(sys);
+  }
+
+  // feature 2: aura color helper
+  function updateAuraColor(sys){
+    const col=SYS[sys]?SYS[sys].color:'#46e5ff';
+    const r=parseInt(col.slice(1,3),16),g=parseInt(col.slice(3,5),16),b=parseInt(col.slice(5,7),16);
+    auraEl.style.setProperty('--aura',`rgba(${r},${g},${b},.18)`);
+    auraEl.style.borderColor=`rgba(${r},${g},${b},.55)`;
+  }
+  updateAuraColor('neuron'); // init
 
   // zoom input
   addEventListener('wheel',e=>{e.preventDefault();cam.tz=clamp(cam.tz*(1-e.deltaY*0.0012),1,6);hintEl.style.opacity=0;},{passive:false});
@@ -287,6 +463,8 @@
     if(ptrs.size===1){downX=e.clientX;downY=e.clientY;downT=performance.now();moved=false;lastY=e.clientY;dragging=true;}
     else if(ptrs.size===2){dragging=false;const p=[...ptrs.values()];pinchD=Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y);}});
   addEventListener('pointermove',e=>{pointer.x=e.clientX;pointer.y=e.clientY;pointer.active=true;
+    // feature 2: cursor aura
+    auraEl.style.left=e.clientX+'px';auraEl.style.top=e.clientY+'px';auraEl.classList.add('active');
     if(ptrs.has(e.pointerId))ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
     if(ptrs.size>=2){const p=[...ptrs.values()],d=Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y);
       if(pinchD>0){cam.tz=clamp(cam.tz*(d/pinchD),1,6);hintEl.style.opacity=0;}pinchD=d;moved=true;return;}
@@ -295,8 +473,8 @@
   function endPtr(e){ptrs.delete(e.pointerId);if(ptrs.size<2)pinchD=0;
     if(ptrs.size===0){if(!moved&&performance.now()-downT<450)plant(downX,downY);dragging=false;}}
   addEventListener('pointerup',endPtr);addEventListener('pointercancel',endPtr);
-  addEventListener('pointerleave',()=>{pointer.active=false;});
-  let diveState=0;document.getElementById('dive').onclick=()=>{diveState^=1;cam.tz=diveState?5:1;hintEl.style.opacity=0;};
+  addEventListener('pointerleave',()=>{pointer.active=false;auraEl.classList.remove('active');});
+  let diveState=0; // dive button removed
   function clamp(v,a,b){return v<a?a:v>b?b:v;}
 
   function plant(x,y){const l=toLocal(x,y);if(!l)return;const[bx,by]=unproj(l.x,l.y);
@@ -304,13 +482,33 @@
     if(maskAt(bx,by)<0.25){setStatus('touch the lit face','#ff9a6a');clearTimeout(window.__st);window.__st=setTimeout(()=>setStatus(''),1400);return;}
     if(nodes.length>70)nodes.shift();
     nodes.push({sys:brush,lx:bx,ly:by,ph:Math.random()*6.28,infected:false,cured:0,dead:0});
-    waves.push({lx:bx,ly:by,r:0,col:SYS[brush].color});blip(brush);showDesc();}
+    waves.push({lx:bx,ly:by,r:0,col:SYS[brush].color});blip(brush);showDesc();
+    inviteDone=true; // dismiss face invite on first interaction
+    // feature 8: first-plant label
+    if(!plantedSystems.has(brush)){
+      plantedSystems.add(brush);
+      const sc=localToScreen(bx,by);
+      plantLabelEl.textContent=SYS[brush].label;
+      plantLabelEl.style.left=sc.x+'px';plantLabelEl.style.top=sc.y+'px';
+      plantLabelEl.style.borderColor=hexA(SYS[brush].color,.4);
+      plantLabelEl.style.color=SYS[brush].color;
+      plantLabelEl.classList.add('show');
+      clearTimeout(plantLabelTimer);
+      plantLabelTimer=setTimeout(()=>plantLabelEl.classList.remove('show'),2200);
+    }
+  }
 
   // ---- audio ----
   let actx=null,drone=null,droneGain=null,soundOn=false;
-  document.getElementById('sound').onclick=()=>{soundOn=!soundOn;ensureAudio();if(droneGain)droneGain.gain.value=soundOn?0.05:0.0;
-    document.getElementById('sound').style.color=soundOn?'#a6ff3d':'#dfeaf6';};
-  function ensureAudio(){if(actx)return;try{actx=new (window.AudioContext||window.webkitAudioContext)();
+  document.getElementById('sound').onclick=()=>{
+    soundOn=!soundOn;ensureAudio();
+    if(actx&&actx.state==='suspended')actx.resume();
+    if(droneGain)droneGain.gain.setTargetAtTime(soundOn?0.14:0.0,actx.currentTime,0.3);
+    document.getElementById('sound').style.color=soundOn?'#a6ff3d':'#dfeaf6';
+    // feature 7: sound bars
+    soundBarsEl.classList.toggle('on',soundOn);
+  };
+  function ensureAudio(){if(actx){if(actx.state==='suspended')actx.resume();return;}try{actx=new (window.AudioContext||window.webkitAudioContext)();
     droneGain=actx.createGain();droneGain.gain.value=0.0;const f=actx.createBiquadFilter();f.type='lowpass';f.frequency.value=520;
     droneGain.connect(f);f.connect(actx.destination);
     [55,82.4,110].forEach((hz,i)=>{const o=actx.createOscillator();o.type='sine';o.frequency.value=hz;
@@ -319,7 +517,7 @@
   function blip(sys){if(!actx||!soundOn)return;try{const o=actx.createOscillator(),g=actx.createGain();
     const f={neuron:660,blood:220,immune:440,dna:520,anomaly:150}[sys]||440;o.type='triangle';o.frequency.value=f;
     g.gain.value=0.0001;o.connect(g);g.connect(actx.destination);const t=actx.currentTime;
-    g.gain.linearRampToValueAtTime(0.06,t+0.01);g.gain.exponentialRampToValueAtTime(0.0001,t+0.4);o.start(t);o.stop(t+0.42);}catch(e){}}
+    g.gain.linearRampToValueAtTime(0.13,t+0.015);g.gain.exponentialRampToValueAtTime(0.0001,t+0.5);o.start(t);o.stop(t+0.42);}catch(e){}}
 
   // ---- node logic ----
   function stepNodes(dt){if(!layout)return;const R=Math.min(comp.width,comp.height)*0.15,R2=R*R;
@@ -329,7 +527,7 @@
         for(const m of nodes)if(m.sys==='immune'){const d=(m.lx-n.lx)**2+(m.ly-n.ly)**2;if(d<R2){n.cured+=0.004*dt;containing=true;}}
         if(n.cured>=1)n.dead=Math.min(1,n.dead+0.02*dt);
         if(n.dead<0.5)for(const m of nodes)if(m!==n&&m.sys!=='anomaly'&&m.sys!=='immune'&&!m.infected){
-          const d=(m.lx-n.lx)**2+(m.ly-n.ly)**2;if(d<R2&&Math.random()<(tourBoost?0.05:0.008)*dt){m.infected=true;waves.push({lx:m.lx,ly:m.ly,r:0,col:'#a6ff3d'});}}
+          const d=(m.lx-n.lx)**2+(m.ly-n.ly)**2;if(d<R2&&Math.random()<(tourBoost?0.03:0.008)*dt){m.infected=true;waves.push({lx:m.lx,ly:m.ly,r:0,col:'#a6ff3d'});}}
       }
       if(n.infected){infected++;for(const m of nodes)if(m.sys==='immune'){const d=(m.lx-n.lx)**2+(m.ly-n.ly)**2;
         if(d<R2){n.cured+=0.006*dt;containing=true;if(n.cured>=1){n.infected=false;n.cured=0;waves.push({lx:n.lx,ly:n.ly,r:0,col:'#ffcf5a'});}}}}
@@ -365,21 +563,21 @@
   let tour=null;const AX=()=>comp.width*(faceSide>0?0.32:0.68),AY=()=>comp.height*0.55;
   const tourScript=[
     {t:0.0,fn:()=>{nodes=[];waves=[];sparks=[];cam.tz=1;highlightSys=null;tourBoost=false;flashTitle('The Inner Universe');}},
-    {t:1.3,fn:()=>{selectSystem('neuron');flashTitle('Nervous system');}},
-    {t:3.2,fn:()=>{selectSystem('blood');flashTitle('Circulatory system');}},
-    {t:5.0,fn:()=>{selectSystem('immune');flashTitle('Immune system');}},
-    {t:6.6,fn:()=>{selectSystem('dna');flashTitle('The genetic code');}},
-    {t:8.2,fn:()=>{setBrush('anomaly');highlightSys='anomaly';tourBoost=true;autoSeedAt('anomaly',AX(),AY());flashTitle('An anomaly appears');}},
-    {t:9.8,fn:()=>{flashTitle('It spreads…');}},
-    {t:11.4,fn:()=>{setBrush('immune');highlightSys='immune';autoSeedNear('immune',AX(),AY(),6);flashTitle('The immune response');}},
-    {t:13.6,fn:()=>{highlightSys=null;cam.tz=5;flashTitle('Into the code');}},
-    {t:15.9,fn:()=>{flashTitle('A single typo in DNA');}},
-    {t:17.6,fn:()=>{cam.tz=1;tourBoost=false;flashTitle('Contained');}},
-    {t:19.6,fn:()=>{tour=null;highlightSys=null;flashTitle('');}}
+    {t:2.4,fn:()=>{selectSystem('neuron');flashTitle('Nervous system');}},
+    {t:5.6,fn:()=>{selectSystem('blood');flashTitle('Circulatory system');}},
+    {t:8.6,fn:()=>{selectSystem('immune');flashTitle('Immune system');}},
+    {t:11.6,fn:()=>{selectSystem('dna');flashTitle('The genetic code');}},
+    {t:14.6,fn:()=>{setBrush('anomaly');highlightSys='anomaly';tourBoost=true;autoSeedAt('anomaly',AX(),AY());flashTitle('An anomaly appears');}},
+    {t:17.8,fn:()=>{flashTitle('It spreads…');}},
+    {t:21.0,fn:()=>{setBrush('immune');highlightSys='immune';autoSeedNear('immune',AX(),AY(),6);flashTitle('The immune response');}},
+    {t:24.6,fn:()=>{highlightSys=null;cam.tz=5;flashTitle('Into the code');}},
+    {t:28.8,fn:()=>{flashTitle('A single typo in DNA');}},
+    {t:32.4,fn:()=>{cam.tz=1;tourBoost=false;flashTitle('Contained');}},
+    {t:36.4,fn:()=>{tour=null;highlightSys=null;flashTitle('');}}
   ];
-  document.getElementById('play').onclick=()=>{ensureAudio();if(!soundOn){soundOn=true;if(droneGain)droneGain.gain.value=0.05;document.getElementById('sound').style.color='#a6ff3d';}
+  document.getElementById('play').onclick=()=>{ensureAudio();if(!soundOn){soundOn=true;if(actx&&actx.state==='suspended')actx.resume();if(droneGain)droneGain.gain.setTargetAtTime(0.14,actx.currentTime,0.3);document.getElementById('sound').style.color='#a6ff3d';}
     tour={t0:performance.now(),i:0};hintEl.style.opacity=0;};
-  function setBrush(s){brush=s;highlightSys=s;dock.querySelectorAll('.chip').forEach(c=>c.classList.toggle('sel',c.dataset.sys===s));showDesc();}
+  function setBrush(s){brush=s;highlightSys=s;dock.querySelectorAll('.chip').forEach(c=>c.classList.toggle('sel',c.dataset.sys===s));showDesc();bloomSys=s;bloomT=performance.now();updateAuraColor(s);}
   function randFacePoint(){for(let k=0;k<200;k++){const x=Math.random()*comp.width,y=Math.random()*comp.height;if(maskAt(x,y)>0.4)return[x,y];}return[comp.width/2,comp.height/2];}
   function autoSeed(sys,c){for(let i=0;i<c;i++){const[x,y]=randFacePoint();nodes.push({sys,lx:x,ly:y,ph:Math.random()*6.28,infected:false,cured:0,dead:0});waves.push({lx:x,ly:y,r:0,col:SYS[sys].color});}blip(sys);}
   function autoSeedAt(sys,x,y){nodes.push({sys,lx:x,ly:y,ph:0,infected:false,cured:0,dead:0});waves.push({lx:x,ly:y,r:0,col:SYS[sys].color});blip(sys);}
@@ -391,7 +589,7 @@
   function scaleLabel(z){return z<1.6?'BODY':z<2.6?'TISSUE':z<3.7?'CELL':z<4.7?'NUCLEUS':'DNA';}
   function frame(now){const dt=Math.min(40,now-last)/16.67;last=now;
     if(tour){const el=(now-tour.t0)/1000;while(tour&&tour.i<tourScript.length&&tourScript[tour.i].t<=el){tourScript[tour.i].fn();tour&&tour.i++;}}
-    cam.zoom+=(cam.tz-cam.zoom)*0.06*dt;
+    cam.zoom+=(cam.tz-cam.zoom)*(tour?0.03:0.06)*dt;
     hudScale.textContent=scaleLabel(cam.zoom);
 
     ctx.clearRect(0,0,W,H);ctx.fillStyle='#04050a';ctx.fillRect(0,0,W,H);
@@ -462,6 +660,47 @@
     // composite glow onto base
     ctx.globalCompositeOperation='screen';ctx.drawImage(fx,ox,oy,w,h);ctx.globalCompositeOperation='lighter';ctx.globalAlpha=0.45;ctx.drawImage(fx,ox-3,oy-3,w+6,h+6);ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';
 
+    // ── UX FEATURE 1: face invitation pulse ────────────────────
+    if(!inviteDone&&nodes.length===0){
+      if(!inviteT)inviteT=now;
+      const elapsed=(now-inviteT)/1000;
+      const fCX=ox+w*(faceSide>0?0.72:0.28),fCY=oy+h*0.36;
+      const pulse=Math.sin(elapsed*1.4)*0.5+0.5;
+      const rInner=Math.min(w,h)*0.08,rOuter=Math.min(w,h)*0.26;
+      const fadeOut=elapsed>4?Math.max(0,1-(elapsed-4)/1.5):1;
+      if(fadeOut>0){
+        ctx.save();ctx.globalCompositeOperation='screen';
+        const rg=ctx.createRadialGradient(fCX,fCY,rInner*0.2,fCX,fCY,rOuter*(0.8+0.2*pulse));
+        rg.addColorStop(0,`rgba(120,200,255,${0.12*pulse*fadeOut})`);
+        rg.addColorStop(0.5,`rgba(70,180,255,${0.07*fadeOut})`);
+        rg.addColorStop(1,'rgba(0,0,0,0)');
+        ctx.fillStyle=rg;ctx.beginPath();ctx.arc(fCX,fCY,rOuter*(0.9+0.2*pulse),0,6.28);ctx.fill();
+        // subtle ring
+        ctx.globalCompositeOperation='source-over';ctx.strokeStyle=`rgba(70,229,255,${0.18*pulse*fadeOut})`;
+        ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(fCX,fCY,rOuter*(0.5+0.15*pulse),0,6.28);ctx.stroke();
+        ctx.restore();
+      }
+      if(elapsed>5.5)inviteDone=true;
+    }
+
+    // ── UX FEATURE 4: chip→face bloom ──────────────────────────
+    if(bloomSys&&bloomT){
+      const age=(now-bloomT)/1000;
+      if(age<0.9){
+        const fCX=ox+w*(faceSide>0?0.72:0.28),fCY=oy+h*0.36;
+        const sc=SYS[bloomSys]?SYS[bloomSys].color:'#46e5ff';
+        const r=parseInt(sc.slice(1,3),16),g2=parseInt(sc.slice(3,5),16),b=parseInt(sc.slice(5,7),16);
+        const strength=Math.sin(age*Math.PI/0.9);
+        ctx.save();ctx.globalCompositeOperation='screen';
+        const bg=ctx.createRadialGradient(fCX,fCY,0,fCX,fCY,Math.min(w,h)*0.38);
+        bg.addColorStop(0,`rgba(${r},${g2},${b},${0.22*strength})`);
+        bg.addColorStop(0.6,`rgba(${r},${g2},${b},${0.07*strength})`);
+        bg.addColorStop(1,'rgba(0,0,0,0)');
+        ctx.fillStyle=bg;ctx.beginPath();ctx.arc(fCX,fCY,Math.min(w,h)*0.44,0,6.28);ctx.fill();
+        ctx.restore();
+      } else bloomT=0;
+    }
+
     // rings + hover caption
     let hover=null,hd=1e9;
     for(const n of nodes){const s=localToScreen(n.lx,n.ly);const infected=n.sys==='anomaly'||n.infected;
@@ -471,11 +710,35 @@
     ctx.globalAlpha=1;
     if(helixA>0.5){capLead.style.color='#a6ff3d';capLead.textContent='DNA · point mutation';
       capBody.textContent='One base-pair, changed. A single wrong letter here can switch a healthy cell cancerous — the whole disease, written in one typo.';
-      capEl.style.borderColor='rgba(166,255,61,.5)';placeCap(W/2,H*0.62);capEl.classList.add('show');}
+      capEl.style.borderTopColor='rgba(166,255,61,.4)';placeCap(W/2,H*0.62);capEl.classList.add('show');}
     else if(hover){const sys=hover.n.infected?'anomaly':hover.n.sys,info=SYS[sys];capLead.style.color=(sys==='anomaly')?'#a6ff3d':info.color;
-      capLead.textContent=info.label;capBody.textContent=info.body;capEl.style.borderColor=hexA(info.color,.5);
+      capLead.textContent=info.label;capBody.textContent=info.body;capEl.style.borderTopColor=hexA(info.color,.4);
       placeCap(hover.s.x,hover.s.y+22);capEl.classList.add('show');}
-    else capEl.classList.remove('show');
+    else if(!manualShow)capEl.classList.remove('show');
+
+    // ── UX FEATURE 3: cell-to-card connector ───────────────────
+    hoverCell=hover;
+    if(hover&&capEl.classList.contains('show')&&!reduce){
+      const capRect=capEl.getBoundingClientRect();
+      const tx=capRect.left+capRect.width*0.5,ty=capRect.top;
+      const col=SYS[hover.n.sys]?SYS[hover.n.sys].color:'#46e5ff';
+      connLine.setAttribute('x1',hover.s.x);connLine.setAttribute('y1',hover.s.y);
+      connLine.setAttribute('x2',tx);connLine.setAttribute('y2',ty);
+      connLine.setAttribute('stroke',col);connLine.classList.add('show');
+    } else connLine.classList.remove('show');
+
+    // ── UX FEATURE 5: anomaly urgency — Immunity chip pulsing ──
+    const hasAnomaly=nodes.some(n=>(n.sys==='anomaly'||n.infected)&&n.dead<0.5);
+    immuneChip.classList.toggle('urgent',hasAnomaly);
+
+    // ── UX FEATURE 6: play tour progress bar ───────────────────
+    if(tour){
+      const tourLen=tourScript[tourScript.length-1].t;
+      const elapsed2=(now-tour.t0)/1000;
+      playProgress.style.width=Math.min(100,elapsed2/tourLen*100)+'%';
+    } else {
+      playProgress.style.width='0%';
+    }
 
     requestAnimationFrame(frame);
   }
